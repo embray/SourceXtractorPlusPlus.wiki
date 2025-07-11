@@ -76,3 +76,22 @@ $ ./run bin/sourcextractor++
 ```
 
 Possibly this could be bypassed by configuring your environment as suggested in the generated `SourceXtractorPlusPlusBuildEnvironment.xml` file (which is actually read in by the `run` script).  But it's straightforward enough so probably not worth the hassle.
+
+
+Coda (building without conda?)
+==============================
+
+I initially tried setting up the build environment without even conda, thinking I could just merrily install dependencies into my ~/.local/` prefix until it worked.  This meant also building and installing the Elements build system itself, and Alexandria, along with all the build dependencies which included a chunk of boost:
+
+* libboost-dev
+* libboost-filesystem-dev
+* libboost-program-options-dev
+* libboost-regex-dev
+* libboost-test-dev
+* libboost-thread-dev
+* liblog4cpp5-dev
+* libccfits-dev
+* libopenblas64-openmp-dev
+* wcslib-dev
+
+But I gave up on this along the way.  In particular it wanted some Python 2.7 bindings for boost that are not even available in my system's package repository anymore.  Installing Alexandria from astrorama's conda package for it brought in most everything else needed for SE++.
