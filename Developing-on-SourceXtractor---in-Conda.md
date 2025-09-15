@@ -77,8 +77,7 @@ $ ./run bin/sourcextractor++
 
 Possibly this could be bypassed by configuring your environment as suggested in the generated `SourceXtractorPlusPlusBuildEnvironment.xml` file (which is actually read in by the `run` script).  But it's straightforward enough so probably not worth the hassle.
 
-Loading the runtime environment variables into your environment
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+### Loading the runtime environment variables into your environment
 
 As previously mentioned, the `ElementsProject` build system outputs a script called `run` through which you have to call executables built by its build system (at least in build/debug mode).  This turns out to actually be a wrapper around a Python script which:
 
