@@ -77,6 +77,41 @@ $ ./run bin/sourcextractor++
 
 Possibly this could be bypassed by configuring your environment as suggested in the generated `SourceXtractorPlusPlusBuildEnvironment.xml` file (which is actually read in by the `run` script).  But it's straightforward enough so probably not worth the hassle.
 
+Loading the runtime environment variables into your environment
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+As previously mentioned, the `ElementsProject` build system outputs a script called `run` through which you have to call executables built by its build system (at least in build/debug mode).  This turns out to actually be a wrapper around a Python script which:
+
+1. Sets up the environment by reading an XML file (!!), the aforementioned `SourceXtractorPlusPlusBuildEnvironment.xml`.
+2. It passes this environment to and runs your command through a naïve call to `subprocess.Popen` in the Python script.
+
+This means that if you want run your build outputs through this in anything that uses e.g. readline (say, debugging it in gdb) it will break
+readline and make a mess of your terminal to boot (I found this especially aggravating while working in tmux).
+
+The same Python script that sets up the runtime environment can also be used to just dump the environment variables as follows.  Here, assuming we're in the Elements project conda environment you can run:
+
+```sh
+$ python "${CONDA_PREFIX}/lib/cmake/ElementsProject/scripts/env.py" --sh --xml SourceXtractorPlusPlusBuildEnvironment.xml
+```
+
+This dumps the environment variables in shell syntax, with this strange leading marker `.=.` which is not valid, so we have to trim it:
+
+```sh
+$ eval $(python "${CONDA_PREFIX}/lib/cmake/ElementsProject/scripts/env.py" --sh --xml SourceXtractorPlusPlusBuildEnvironment.xml | tail -n +2)
+```
+
+...and this should work.
+
+I use [direnv](https://direnv.net/) (recommended) and put that into an `.envrc` file for my build directory, like:
+
+```
+source ~/.local/opt/miniforge3/etc/profile.d/conda.sh
+conda activate sourcex-dev
+eval "$(python "${CONDA_PREFIX}/lib/cmake/ElementsProject/scripts/env.py" --sh --xml SourceXtractorPlusPlusBuildEnvironment.xml | tail -n +2)"
+```
+
+No more having to pass build artifact commands through `run`.
+
 
 Coda (building without conda?)
 ==============================
