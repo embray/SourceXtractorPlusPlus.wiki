@@ -2,7 +2,7 @@ To run SE++ from my ASDF-support branch, you will first need to run the instruct
 
 Additional, make sure to:
 
-1. Clone my fork of the repository (git@github.com:embray/SourceXtractorPlusPlus.git) not the official one
+1. Clone my fork of the repository (`git@github.com:embray/SourceXtractorPlusPlus.git`) not the official one
 2. Make sure you have the [asdf](https://github.com/embray/SourceXtractorPlusPlus/tree/asdf) branch checked out (it should be the default if you `git clone` directly)
 
 Here we will demonstrate a barebones example of how to run SE++ and test it with ASDF files, as well as provide a bit of documentation for ASDF support works.
